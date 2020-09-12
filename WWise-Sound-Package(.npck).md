@@ -1,4 +1,4 @@
-Used when audio files are especially large, such as for BGM.
+Used when audio files are especially large, such as for BGM. Some variants of WWise will embed bnks into pcks, the QuickBMS script at the bottom of the page is for unpacking those.
 
 ## Structure
 
@@ -24,3 +24,34 @@ Used when audio files are especially large, such as for BGM.
 | Wem Offset [i] | uint32 | Offset of the wem in hex | |
 | Unkn10 | uint32 | Unknown, normally 0 | |
 | Wem Data [i] | Wem Length [i] | rest of the file is the actual data of the wem, stored normally | |
+
+# Embedded Bnk QuickBMS Script
+```# Double WWise script, written by Silvris
+append
+idstring "AKPK"
+get headerLength long
+get header1 long
+get header2 long
+get header3 long
+get TableLength long
+get header6 long
+get header7 long
+get header8 long
+get header9 long
+if header9 > 0
+    get unkn1 long
+    get unknA long
+    get audioType unicode
+endif
+get sfx unicode
+get fileCount long
+For i > fileCount - 1
+    get fileID long
+    get unkn long
+    get length long
+    get offset long
+    get unkn2 long
+    string fileID + ".bnk"
+    log fileID offset length
+Next i
+```
