@@ -13,8 +13,9 @@ Used when audio files are especially large, such as for BGM.
 | Unkn4 | uint32 | Unknown | 0x18h |
 | Unkn5 | uint32 | Unknown | 0x1Ch |
 | Unkn6 | uint32 | Unknown | 0x20h |
-| Unkn7 | uint32 | Unknown | 0x24h |
-| s.f.x. | char[8] | Purpose is unknown, but spells out sfx | 0x28h |
+| LangStructCount | uint32 | Unknown | 0x24h |
+| LanguageStruct | (uint32, uint32, wstring) | normally present in dialogue files, like with "english" | (0x8h + length of string)*LangStructCount |
+| s.f.x. | wstring | Purpose is unknown, but spells out sfx | 0x28h |
 | Unkn8 | uint32 | Unknown | 0x30h |
 | Wem Count | uint32 | Number of wems present within the npck | 0x34h |
 | Wem ID [i] | uint32 | ID of the wem used within the DIDX and HIRC sections of the associated nbnk | |
