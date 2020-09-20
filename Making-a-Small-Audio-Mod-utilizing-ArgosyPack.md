@@ -22,6 +22,7 @@ On a clean, chunkG5 file, this is located at 0x27D.
 You need to insert a uint index (use the WWPK count - 1) and then insert the path to your WWPK as a string.
 ![](https://i.imgur.com/liSoQWb.png)
 
+Note: the WWCT will need to be updated with any content patches that adds new NPCKs.
 
 # Editing the WWPK
 Extract and make a copy of a smaller WWPK (such as bgm_08_00.wwpk) and open it in a hex editor. Here, just replace the NPCK name with the name of your exported NPCK, and make sure it is followed by two hex 00s like shown.
